@@ -55,6 +55,9 @@ if(ccache)
   set(CMAKE_CXX_COMPILER_LAUNCHER ccache)
 endif()
 
+# SOFIE_ALPAKA: use alpaka GPU Softmax in ONNX parser (requires alpaka when compiling generated inference)
+option(SOFIE_ALPAKA "Use alpaka GPU backend for Softmax operator in ONNX parser" OFF)
+
 if(testing)
     find_package(GTest REQUIRED)
   enable_testing()

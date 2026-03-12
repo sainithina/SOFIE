@@ -38,6 +38,7 @@ set(sources_headers
    SOFIE/ROperator_Identity.hxx
    SOFIE/ROperator_Constant.hxx
    SOFIE/ROperator_Softmax.hxx
+   SOFIE/ROperator_Softmax_Alpaka.hxx
    SOFIE/ROperator_Reduce.hxx
    SOFIE/ROperator_Shape.hxx
    SOFIE/ROperator_Cast.hxx

@@ -1,5 +1,8 @@
 #include "SOFIE/RModelParser_ONNX.hxx"
 #include "SOFIE/ROperator_Softmax.hxx"
+#ifdef SOFIE_ALPAKA
+#include "SOFIE/ROperator_Softmax_Alpaka.hxx"
+#endif
 #include "onnx_proto3.pb.h"
 
 
@@ -24,7 +27,13 @@ ParserFuncSignature ParseSoftmax = [](RModelParser_ONNX &parser, const onnx::Nod
       attr_axis = nodeproto.attribute(0).i();
 
    switch (input_type) {
-   case ETensorType::FLOAT: op.reset(new ROperator_Softmax<float>(attr_axis, input_name, output_name)); break;
+   case ETensorType::FLOAT:
+#ifdef SOFIE_ALPAKA
+      op.reset(new ROperator_Softmax_Alpaka<float>(attr_axis, input_name, output_name));
+#else
+      op.reset(new ROperator_Softmax<float>(attr_axis, input_name, output_name));
+#endif
+      break;
    default:
       throw std::runtime_error("TMVA::SOFIE - Unsupported - Operator Softmax does not yet support input type " +
                                std::to_string(static_cast<int>(input_type)));

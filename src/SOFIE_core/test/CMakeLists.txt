@@ -124,6 +124,14 @@ if (ROOT_TORCH_FOUND)
   endif()
 endif()
 
+# TestSoftmaxAlpaka: Unit test for ROperator_Softmax_Alpaka (Exercise 4)
+if(testing AND BLAS_FOUND)
+  ROOT_ADD_GTEST(TestSoftmaxAlpaka TestSoftmaxAlpaka.cxx
+    LIBRARIES SOFIE_core
+    INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/../inc
+  )
+endif()
+
 ROOT_EXECUTABLE(emitGNN GNN/EmitGNN.cxx LIBRARIES SOFIE_core)
 ROOT_ADD_TEST(tmva-sofie-EmitGNN COMMAND emitGNN)
 

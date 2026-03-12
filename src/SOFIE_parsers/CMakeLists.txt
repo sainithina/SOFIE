@@ -87,6 +87,11 @@ set(sources_cxx
 target_link_libraries(SOFIE_parsers PRIVATE SOFIE_core)
 target_sources(SOFIE_parsers PRIVATE ${sources_headers} ${sources_cxx})
 
+if(SOFIE_ALPAKA)
+  target_compile_definitions(SOFIE_parsers PRIVATE SOFIE_ALPAKA)
+  message(STATUS "SOFIE_ALPAKA: Using alpaka GPU Softmax in ONNX parser")
+endif()
+
 target_include_directories(SOFIE_parsers BEFORE PUBLIC
   ${Protobuf_INCLUDE_DIRS})
   target_link_libraries(SOFIE_parsers
